@@ -4,3 +4,12 @@
 *.db
 .beads-credential-key
 .beads/proxieddb/
+
+# Node / build
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+
+# Generated
+worker-configuration.d.ts

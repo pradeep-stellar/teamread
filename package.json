@@ -1,0 +1,43 @@
+{
+  "name": "teamread",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && npm run db:migrate && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "setup": "tsx scripts/setup.ts",
+    "dev:complete-setup": "tsx scripts/dev-complete-setup.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SETUP_TOKEN": {
+        "description": "Generate with `openssl rand -hex 32`. Protects `/setup` before Zero Trust is configured."
+      }
+    }
+  },
+  "dependencies": {
+    "hono": "^4.7.10",
+    "postal-mime": "^2.4.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.2"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.2.0",
+    "@cloudflare/workers-types": "^4.20250605.0",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@types/node": "^22.15.29",
+    "@vitejs/plugin-react": "^4.5.2",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "wrangler": "^4.104.0"
+  }
+}
