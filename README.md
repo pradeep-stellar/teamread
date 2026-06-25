@@ -21,7 +21,7 @@ Team news aggregator for teams — RSS and email newsletters on Cloudflare.
 3. Open `/setup?token=YOUR_TOKEN` on your Worker URL.
 4. Complete the setup wizard.
 
-See [docs/INSTALL.md](docs/INSTALL.md) for full instructions.
+See [docs/INSTALL.md](docs/INSTALL.md) for all install paths and [docs/DEPLOY.md](docs/DEPLOY.md) for first-time Cloudflare deployment.
 
 ### Local development
 
@@ -62,8 +62,17 @@ docs/            Install and configuration guides
 ## Documentation
 
 - [Installation](docs/INSTALL.md)
+- [First deployment](docs/DEPLOY.md)
 - [Zero Trust setup](docs/setup/zero-trust.md)
 - [Email routing setup](docs/setup/email-routing.md)
+
+## Development
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
 
 ## License
 
