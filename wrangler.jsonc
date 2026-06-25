@@ -14,7 +14,7 @@
 		{
 			"binding": "DB",
 			"database_name": "teamread-db",
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "2db79198-43b2-4ae9-b40a-296144d4fdf0",
 			"migrations_dir": "migrations"
 		}
 	],
@@ -22,10 +22,6 @@
 		{
 			"binding": "BUCKET",
 			"bucket_name": "teamread-assets"
-		},
-		{
-			"bucket_name": "teamread-assets",
-			"binding": "teamread_assets"
 		}
 	],
 	"send_email": [

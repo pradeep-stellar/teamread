@@ -2,7 +2,7 @@
 
 Team news aggregator for teams — RSS and email newsletters on Cloudflare.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/YOUR_ORG/teamread)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/pradeep-stellar/teamread)
 
 ## Features
 

@@ -11,5 +11,8 @@ dist/
 .wrangler/
 .dev.vars
 
+# Deploy artifacts (local only)
+.deploy-token
+
 # Generated
 worker-configuration.d.ts
