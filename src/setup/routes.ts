@@ -7,6 +7,7 @@ import {
   requireSetupToken,
   setSetting,
 } from "../db";
+import { ensureDefaultRssRefreshSettings } from "../rss-poll-job";
 import { Hono } from "hono";
 
 type SetupStep = {
@@ -172,6 +173,7 @@ export function createSetupApp(): Hono<{ Bindings: Env }> {
     }
 
     await setSetting(c.env.DB, "setup_complete", "true");
+    await ensureDefaultRssRefreshSettings(c.env.DB);
 
     const demoRss = await getSetting(c.env.DB, "demo_rss_url");
     if (demoRss) {

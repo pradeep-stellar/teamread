@@ -4,6 +4,8 @@ import { getAccessUser, type AccessUser } from "../db";
 import { pollSingleFeed } from "../rss";
 import { createSetupApp } from "../setup/routes";
 import { createSettingsApp } from "../settings/routes";
+import { createCronApp } from "../cron/routes";
+import { renderArticleBody } from "../markdown";
 import { Hono } from "hono";
 
 const app = new Hono<{
@@ -14,6 +16,7 @@ const app = new Hono<{
 app.get("/health", (c) => c.json({ ok: true, service: "teamread" }));
 
 app.route("/setup", createSetupApp());
+app.route("/cron", createCronApp());
 
 app.use("*", authMiddleware);
 
@@ -67,7 +70,18 @@ app.get("/articles/:shareId", async (c) => {
     return c.json({ error: "Article not found" }, 404);
   }
 
-  return c.json({ article });
+  return c.json({
+    article: {
+      ...article,
+      body_html: renderArticleBody(
+        article as {
+          content_markdown?: string | null;
+          content_html?: string | null;
+          content_text?: string | null;
+        },
+      ),
+    },
+  });
 });
 
 app.post("/articles/:shareId/upvote", async (c) => {

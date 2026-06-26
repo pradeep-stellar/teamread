@@ -57,15 +57,23 @@ This runs `vite build`, applies D1 migrations to remote, and deploys the Worker.
 
 Note the `*.workers.dev` URL from the deploy output.
 
-## 5. Complete setup wizard
+## 5. Complete setup
 
-Open:
+**Option A — CLI (recommended when Access protects workers.dev):**
+
+```bash
+npm run remote:complete-setup
+```
+
+**Option B — Web wizard:**
 
 ```
 https://<your-worker>.workers.dev/setup?token=<SETUP_TOKEN>
 ```
 
-Complete all wizard steps:
+If Access blocks the hostname, log in through SSO first. See [access-protected-workers-dev.md](setup/access-protected-workers-dev.md).
+
+Wizard steps:
 1. Organization name
 2. App hostname (custom domain or workers.dev URL)
 3. Email domain (must be on Cloudflare DNS)

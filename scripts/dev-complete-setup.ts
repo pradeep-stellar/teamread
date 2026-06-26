@@ -29,6 +29,8 @@ INSERT INTO tenant_settings (key, value, updated_at) VALUES ('admin_email', 'dev
 ON CONFLICT(key) DO UPDATE SET value = excluded.value;
 INSERT INTO tenant_settings (key, value, updated_at) VALUES ('setup_complete', 'true', datetime('now'))
 ON CONFLICT(key) DO UPDATE SET value = excluded.value;
+INSERT INTO tenant_settings (key, value, updated_at) VALUES ('rss_refresh_minutes', '15', datetime('now'))
+ON CONFLICT(key) DO UPDATE SET value = excluded.value;
 `;
 
 console.log("Completing local setup with dev defaults...\n");

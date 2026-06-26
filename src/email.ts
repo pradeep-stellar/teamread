@@ -1,6 +1,7 @@
 import PostalMime from "postal-mime";
 import type { Env } from "./env";
 import { generateId, generateShareId } from "./db";
+import { ingestHtmlBody } from "./markdown";
 
 type ForwardableEmailMessage = {
   from: string;
@@ -47,6 +48,16 @@ export async function handleIncomingEmail(
     ? new Date(parsed.date).toISOString()
     : new Date().toISOString();
 
+  const body = parsed.html
+    ? ingestHtmlBody(parsed.html)
+    : parsed.text
+      ? {
+          contentMarkdown: parsed.text,
+          contentText: parsed.text,
+          summary: parsed.text.slice(0, 280),
+        }
+      : { contentMarkdown: null, contentText: null, summary: null };
+
   await env.DB.batch([
     env.DB.prepare(
       `INSERT INTO inbox_messages (id, subscription_id, from_address, subject, raw_size)
@@ -60,17 +71,17 @@ export async function handleIncomingEmail(
     ),
     env.DB.prepare(
       `INSERT INTO articles (
-         id, share_id, subscription_id, title, summary, content_html, content_text,
-         published_at, inbox_message_id
+         id, share_id, subscription_id, title, summary,
+         content_markdown, content_text, published_at, inbox_message_id
        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ).bind(
       articleId,
       shareId,
       inbox.subscription_id,
       subject,
-      parsed.text?.slice(0, 280) ?? null,
-      parsed.html ?? null,
-      parsed.text ?? null,
+      body.summary,
+      body.contentMarkdown,
+      body.contentText,
       publishedAt,
       messageId,
     ),

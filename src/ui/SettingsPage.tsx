@@ -13,6 +13,7 @@ export function SettingsPage() {
     app_hostname: "",
     email_domain: "",
     access_team_name: "",
+    rss_refresh_minutes: "15",
   });
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -28,6 +29,7 @@ export function SettingsPage() {
           app_hostname: d.settings.app_hostname ?? "",
           email_domain: d.settings.email_domain ?? "",
           access_team_name: d.settings.access_team_name ?? "",
+          rss_refresh_minutes: d.settings.rss_refresh_minutes ?? "15",
         });
       })
       .catch((e) =>
@@ -97,6 +99,30 @@ export function SettingsPage() {
             setForm({ ...form, access_team_name: e.target.value })
           }
         />
+
+        <h2>RSS feeds</h2>
+        <p className="muted">
+          Cloudflare cron checks every 5 minutes; feeds poll only after this
+          window elapses.
+        </p>
+
+        <label>Refresh interval (minutes)</label>
+        <input
+          type="number"
+          min={5}
+          max={1440}
+          value={form.rss_refresh_minutes}
+          onChange={(e) =>
+            setForm({ ...form, rss_refresh_minutes: e.target.value })
+          }
+        />
+
+        {settings.rss_last_polled_at && (
+          <p className="muted">
+            Last RSS poll:{" "}
+            {new Date(settings.rss_last_polled_at).toLocaleString()}
+          </p>
+        )}
 
         <button className="btn" disabled={loading} onClick={save}>
           Save settings

@@ -35,6 +35,16 @@ pnpm dev
 
 Open http://localhost:5173/
 
+Or use the Makefile:
+
+```bash
+make local-deploy   # first-time local bootstrap + dev server
+make run            # dev server only
+make remote-deploy  # build + migrate + deploy to Cloudflare
+make update-deps    # update npm dependencies
+make help           # all targets
+```
+
 ## Project structure
 
 ```

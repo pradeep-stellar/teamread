@@ -8,8 +8,7 @@ type Article = {
   share_id: string;
   title: string;
   summary: string | null;
-  content_html: string | null;
-  content_text: string | null;
+  body_html: string;
   published_at: string;
   source_url: string | null;
   subscription_title: string | null;
@@ -135,16 +134,14 @@ export function ArticlePage() {
           )}
         </div>
 
-        {article.content_html ? (
+        {article.body_html ? (
           <div
             className="article-body"
-            dangerouslySetInnerHTML={{ __html: article.content_html }}
+            dangerouslySetInnerHTML={{ __html: article.body_html }}
           />
         ) : (
           <div className="article-body">
-            <pre style={{ whiteSpace: "pre-wrap" }}>
-              {article.content_text ?? article.summary ?? "No content"}
-            </pre>
+            <p className="muted">{article.summary ?? "No content"}</p>
           </div>
         )}
       </div>

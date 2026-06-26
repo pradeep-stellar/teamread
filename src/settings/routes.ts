@@ -1,6 +1,7 @@
 import type { Env, TenantKey } from "../env";
 import { requireUser } from "../auth";
 import { getAllSettings, getSetting, setSetting } from "../db";
+import { clampRefreshMinutes } from "../rss-poll-job";
 import { Hono } from "hono";
 import type { AccessUser } from "../db";
 
@@ -10,6 +11,7 @@ const EDITABLE_KEYS: TenantKey[] = [
   "app_hostname",
   "email_domain",
   "access_team_name",
+  "rss_refresh_minutes",
 ];
 
 async function requireAdmin(
@@ -54,9 +56,12 @@ export function createSettingsApp(): Hono<{
 
     const body = await c.req.json<Partial<Record<TenantKey, string>>>();
     for (const key of EDITABLE_KEYS) {
-      if (body[key] !== undefined) {
-        await setSetting(c.env.DB, key, body[key]!);
+      if (body[key] === undefined) continue;
+      let value = body[key]!;
+      if (key === "rss_refresh_minutes") {
+        value = String(clampRefreshMinutes(Number.parseInt(value, 10) || 15));
       }
+      await setSetting(c.env.DB, key, value);
     }
 
     return c.json({ settings: await getAllSettings(c.env.DB) });

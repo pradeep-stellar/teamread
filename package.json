@@ -12,6 +12,7 @@
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "setup": "tsx scripts/setup.ts",
     "dev:complete-setup": "tsx scripts/dev-complete-setup.ts",
+    "remote:complete-setup": "tsx scripts/remote-complete-setup.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -21,15 +22,21 @@
     "bindings": {
       "SETUP_TOKEN": {
         "description": "Generate with `openssl rand -hex 32`. Protects `/setup` before Zero Trust is configured."
+      },
+      "CRON_SECRET": {
+        "description": "Generate with `openssl rand -hex 32`. Secures `POST /api/cron/rss-poll` invoked by Cloudflare cron."
       }
     }
   },
   "dependencies": {
     "hono": "^4.7.10",
+    "marked": "^15.0.12",
     "postal-mime": "^2.4.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-router-dom": "^7.6.2"
+    "react-router-dom": "^7.6.2",
+    "sanitize-html": "^2.17.0",
+    "turndown": "^7.2.0"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.2.0",
@@ -37,6 +44,8 @@
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
     "@types/node": "^22.15.29",
+    "@types/sanitize-html": "^2.16.0",
+    "@types/turndown": "^5.0.5",
     "@vitejs/plugin-react": "^4.5.2",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3",

@@ -5,6 +5,7 @@ export interface Env {
   ASSETS: Fetcher;
   ENVIRONMENT: string;
   SETUP_TOKEN?: string;
+  CRON_SECRET?: string;
 }
 
 export type TenantSettings = {
@@ -16,6 +17,8 @@ export type TenantSettings = {
   access_team_name?: string;
   admin_email?: string;
   demo_rss_url?: string;
+  rss_refresh_minutes?: string;
+  rss_last_polled_at?: string;
 };
 
 export const TENANT_KEYS = [
@@ -27,6 +30,8 @@ export const TENANT_KEYS = [
   "access_team_name",
   "admin_email",
   "demo_rss_url",
+  "rss_refresh_minutes",
+  "rss_last_polled_at",
 ] as const;
 
 export type TenantKey = (typeof TENANT_KEYS)[number];

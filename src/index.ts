@@ -1,10 +1,29 @@
 import { createApiApp } from "./api/routes";
 import { isSetupComplete, requireSetupToken } from "./db";
-import { pollRssFeeds } from "./cron";
 import { handleIncomingEmail } from "./email";
+import { runRssPollJob } from "./rss-poll-job";
 import type { Env } from "./env";
 
 const api = createApiApp();
+
+async function triggerCronRssPoll(
+  env: Env,
+  ctx: ExecutionContext,
+): Promise<void> {
+  const request = new Request("https://teamread.internal/api/cron/rss-poll", {
+    method: "POST",
+    headers: env.CRON_SECRET
+      ? { Authorization: `Bearer ${env.CRON_SECRET}` }
+      : undefined,
+  });
+  const response = await api.fetch(request, env, ctx);
+  if (!response.ok && env.CRON_SECRET) {
+    console.error("Cron RSS poll endpoint failed:", response.status);
+  }
+  if (!env.CRON_SECRET) {
+    await runRssPollJob(env);
+  }
+}
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -51,7 +70,7 @@ export default {
     env: Env,
     ctx: ExecutionContext,
   ): Promise<void> {
-    ctx.waitUntil(pollRssFeeds(env));
+    ctx.waitUntil(triggerCronRssPoll(env, ctx));
   },
 } satisfies ExportedHandler<Env>;
 
