@@ -1,7 +1,7 @@
 import type { IOptions } from "sanitize-html";
 import sanitizeHtml from "sanitize-html";
-import TurndownService from "turndown";
 import { marked } from "marked";
+import { convertHtmlToMarkdown } from "./html-to-markdown";
 
 const SANITIZE_OPTIONS: IOptions = {
   allowedTags: [
@@ -65,17 +65,6 @@ const SANITIZE_OPTIONS: IOptions = {
   },
 };
 
-const turndown = new TurndownService({
-  headingStyle: "atx",
-  codeBlockStyle: "fenced",
-  emDelimiter: "_",
-});
-
-turndown.addRule("dropScripts", {
-  filter: ["script", "style", "iframe", "object", "embed", "form", "input"],
-  replacement: () => "",
-});
-
 marked.setOptions({
   gfm: true,
   breaks: true,
@@ -89,7 +78,7 @@ export function sanitizeArticleHtml(html: string): string {
 export function htmlToMarkdown(html: string): string {
   const clean = sanitizeArticleHtml(html);
   if (!clean.trim()) return "";
-  return turndown.turndown(clean).trim();
+  return convertHtmlToMarkdown(clean);
 }
 
 /** Render stored Markdown to safe HTML for display. */
