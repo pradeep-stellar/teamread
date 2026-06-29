@@ -97,15 +97,20 @@ export function SubscriptionsPage() {
   }
 
   return (
-    <Layout title="Subscriptions">
-      <p className="muted">
-        <Link to="/">← Feed</Link>
-      </p>
+    <Layout
+      eyebrow="Sources"
+      title="Subscriptions"
+      lead="Add RSS feeds or email newsletter inboxes for your team."
+    >
+      <Link to="/" className="back-link">
+        ← Feed
+      </Link>
 
       {error && <div className="alert alert-error">{error}</div>}
 
       <div className="card">
-        <h2>Add RSS feed</h2>
+        <p className="section-eyebrow">RSS</p>
+        <h2>Add feed</h2>
         <label>Title</label>
         <input value={rssTitle} onChange={(e) => setRssTitle(e.target.value)} />
         <label>Feed URL</label>
@@ -120,7 +125,8 @@ export function SubscriptionsPage() {
       </div>
 
       <div className="card">
-        <h2>Add email newsletter</h2>
+        <p className="section-eyebrow">Email</p>
+        <h2>Add newsletter</h2>
         <p className="muted">
           Creates a unique inbox address. Use it to sign up for newsletters and
           confirm subscriptions.
@@ -140,9 +146,10 @@ export function SubscriptionsPage() {
       </div>
 
       <div className="card">
+        <p className="section-eyebrow">Library</p>
         <h2>Your subscriptions</h2>
         {subs.length === 0 ? (
-          <p className="muted">None yet.</p>
+          <p className="empty-state">None yet.</p>
         ) : (
           <ul className="article-list">
             {subs.map((s) => (

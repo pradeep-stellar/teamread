@@ -1,0 +1,106 @@
+/* Stellar design tokens — adapted for Teamread */
+
+@font-face {
+  font-family: "Area Normal";
+  src: url("/fonts/AreaNormal-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Area Normal";
+  src: url("/fonts/AreaNormal-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Area Extended";
+  src: url("/fonts/AreaExtended-Extrablack.otf") format("opentype");
+  font-weight: 950;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --stellar-ignition: #dc6934;
+  --stellar-ignition-600: #c05721;
+  --stellar-ignition-400: #e88a5e;
+  --stellar-ignition-100: #f7dccb;
+  --stellar-ignition-50: #fbeee5;
+
+  --stellar-astral: #00384b;
+  --stellar-astral-light: #208fb7;
+  --stellar-astral-50: #e4f1f6;
+
+  --stellar-char: #17141c;
+  --stellar-char-80: #3a3642;
+  --stellar-char-60: #6a6673;
+  --stellar-char-40: #a3a0aa;
+  --stellar-char-20: #d7d5da;
+  --stellar-char-10: #ecebee;
+
+  --stellar-bone: #efe6dc;
+  --stellar-paper: #ffffff;
+
+  --bg: var(--stellar-paper);
+  --bg-dim: var(--stellar-char-10);
+  --bg-warm: var(--stellar-bone);
+  --bg-inverse: var(--stellar-char);
+  --bg-brand-soft: var(--stellar-ignition-50);
+
+  --fg: var(--stellar-char);
+  --fg-muted: var(--stellar-char-60);
+  --fg-subtle: var(--stellar-char-40);
+  --fg-inverse: var(--stellar-paper);
+  --fg-brand: var(--stellar-ignition);
+  --fg-secondary: var(--stellar-astral);
+
+  --border: var(--stellar-char-20);
+  --border-strong: var(--stellar-char);
+
+  --font-display: "Area Extended", "Arial Black", sans-serif;
+  --font-body: "Area Normal", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, monospace;
+
+  --fs-display: clamp(28px, 4vw, 40px);
+  --fs-h1: 32px;
+  --fs-h2: 22px;
+  --fs-h3: 18px;
+  --fs-body: 15px;
+  --fs-small: 13px;
+  --fs-micro: 11px;
+
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --lh-body: 1.5;
+
+  --tracking-tight: -0.01em;
+  --tracking-eyebrow: 0.14em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-3: 8px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(23, 20, 28, 0.06), 0 1px 1px rgba(23, 20, 28, 0.04);
+  --shadow-2: 0 4px 10px rgba(23, 20, 28, 0.08), 0 1px 2px rgba(23, 20, 28, 0.06);
+
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+
+  --max-content: 1080px;
+  --gutter: clamp(20px, 4vw, 48px);
+}

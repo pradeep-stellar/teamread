@@ -125,7 +125,11 @@ export function SetupPage() {
   const currentStepId = STEPS[step]?.id;
 
   return (
-    <Layout title="Setup">
+    <Layout
+      eyebrow="Onboarding"
+      title="Setup"
+      lead="Configure your team news aggregator. This wizard runs once after deploy."
+    >
       {!token && (
         <div className="alert alert-error">
           Missing setup token. Deploy with SETUP_TOKEN secret, then visit{" "}

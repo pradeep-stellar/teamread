@@ -73,9 +73,11 @@ export function ArticlePage() {
   }
 
   return (
-    <Layout title={article.title}>
+    <Layout eyebrow="Article" title={article.title}>
       <p className="muted">
-        <Link to="/">← Feed</Link>
+        <Link to="/" className="back-link">
+          ← Feed
+        </Link>
         {article.subscription_id && (
           <>
             {" · "}
@@ -87,8 +89,7 @@ export function ArticlePage() {
       </p>
 
       <div className="card">
-        <h2>{article.title}</h2>
-        <p className="muted">
+        <p className="article-meta">
           {new Date(article.published_at).toLocaleString()}
           {" · "}
           <code>/a/{article.share_id}</code>

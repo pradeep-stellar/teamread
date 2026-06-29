@@ -6,6 +6,7 @@ import { createSetupApp } from "../setup/routes";
 import { createSettingsApp } from "../settings/routes";
 import { createCronApp } from "../cron/routes";
 import { renderArticleBody } from "../markdown";
+import { purgeArticlesForSubscription } from "../subscription-cleanup";
 import { Hono } from "hono";
 
 const app = new Hono<{
@@ -334,6 +335,8 @@ app.delete("/subscriptions/:id", async (c) => {
   const id = c.req.param("id");
   const now = new Date().toISOString();
 
+  const purge = await purgeArticlesForSubscription(c.env.DB, id);
+
   await c.env.DB.batch([
     c.env.DB.prepare(
       "UPDATE inbox_addresses SET deleted_at = ? WHERE subscription_id = ?",
@@ -344,7 +347,7 @@ app.delete("/subscriptions/:id", async (c) => {
     ),
   ]);
 
-  return c.json({ ok: true });
+  return c.json({ ok: true, ...purge });
 });
 
 app.onError((err, c) => {

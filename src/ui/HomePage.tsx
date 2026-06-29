@@ -29,23 +29,23 @@ export function HomePage() {
   }, []);
 
   return (
-    <Layout>
-      <p className="muted">
-        All articles from RSS and email subscriptions, newest first.
-      </p>
-
+    <Layout
+      eyebrow="Feed"
+      title="Latest articles"
+      lead="All articles from RSS and email subscriptions, newest first."
+    >
       {error && <div className="alert alert-error">{error}</div>}
 
       <div className="card">
         {articles.length === 0 ? (
-          <p className="muted">No articles yet. Add a subscription to get started.</p>
+          <p className="empty-state">
+            No articles yet. Add a subscription to get started.
+          </p>
         ) : (
           <ul className="article-list">
             {articles.map((a) => (
               <li key={a.id}>
-                <Link to={`/a/${a.share_id}`}>
-                  <strong>{a.title}</strong>
-                </Link>
+                <Link to={`/a/${a.share_id}`}>{a.title}</Link>
                 {a.subscription_title && (
                   <>
                     {" "}
@@ -57,11 +57,10 @@ export function HomePage() {
                     </Link>
                   </>
                 )}
-                <br />
-                <span className="muted">
+                <div className="article-meta">
                   {new Date(a.published_at).toLocaleString()}
                   {a.upvote_count > 0 && ` · ▲ ${a.upvote_count}`}
-                </span>
+                </div>
                 {a.summary && <p>{a.summary}</p>}
               </li>
             ))}

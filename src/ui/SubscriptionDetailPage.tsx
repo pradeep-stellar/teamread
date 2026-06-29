@@ -78,13 +78,13 @@ export function SubscriptionDetailPage() {
   }
 
   return (
-    <Layout title={sub.title}>
-      <p className="muted">
-        <Link to="/subscriptions">← Subscriptions</Link>
-      </p>
+    <Layout eyebrow="Subscription" title={sub.title}>
+      <Link to="/subscriptions" className="back-link">
+        ← Subscriptions
+      </Link>
 
       <div className="card">
-        <h2>{sub.title}</h2>
+        <p className="section-eyebrow">{sub.type.toUpperCase()}</p>
         <p className="muted">Type: {sub.type}</p>
         {sub.url && (
           <p>
@@ -113,21 +113,19 @@ export function SubscriptionDetailPage() {
       </div>
 
       <div className="card">
-        <h2>Articles ({articles.length})</h2>
+        <p className="section-eyebrow">Articles</p>
+        <h2>{articles.length} published</h2>
         {articles.length === 0 ? (
-          <p className="muted">No articles yet for this subscription.</p>
+          <p className="empty-state">No articles yet for this subscription.</p>
         ) : (
           <ul className="article-list">
             {articles.map((a) => (
               <li key={a.id}>
-                <Link to={`/a/${a.share_id}`}>
-                  <strong>{a.title}</strong>
-                </Link>
-                <br />
-                <span className="muted">
+                <Link to={`/a/${a.share_id}`}>{a.title}</Link>
+                <div className="article-meta">
                   {new Date(a.published_at).toLocaleString()}
                   {a.upvote_count > 0 && ` · ▲ ${a.upvote_count}`}
-                </span>
+                </div>
               </li>
             ))}
           </ul>

@@ -56,16 +56,21 @@ export function SettingsPage() {
   }
 
   return (
-    <Layout title="Settings">
-      <p className="muted">
-        <Link to="/">← Feed</Link>
-      </p>
+    <Layout
+      eyebrow="Configuration"
+      title="Settings"
+      lead="Admins on your email domain can update organization and feed settings."
+    >
+      <Link to="/" className="back-link">
+        ← Feed
+      </Link>
 
       {error && <div className="alert alert-error">{error}</div>}
-      {saved && <div className="alert">Settings saved.</div>}
+      {saved && <div className="alert alert-success">Settings saved.</div>}
 
       <div className="card">
-        <h2>Organization</h2>
+        <p className="section-eyebrow">Organization</p>
+        <h2>Team profile</h2>
         <p className="muted">
           Admins: anyone with an email on your configured domain. Changes apply
           immediately.
@@ -107,7 +112,8 @@ export function SettingsPage() {
           }
         />
 
-        <h2>RSS feeds</h2>
+        <p className="section-eyebrow">RSS feeds</p>
+        <h2>Polling</h2>
         <p className="muted">
           Cloudflare cron checks every 5 minutes; feeds poll only after this
           window elapses.
@@ -137,8 +143,9 @@ export function SettingsPage() {
       </div>
 
       {settings.setup_complete && (
-        <div className="card">
-          <h2>Status</h2>
+        <div className="card card-warm">
+          <p className="section-eyebrow">Status</p>
+          <h2>Ready</h2>
           <p className="muted">
             Setup complete · Admins: @{settings.email_domain || "—"}
           </p>
