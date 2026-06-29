@@ -66,7 +66,10 @@ export function SettingsPage() {
 
       <div className="card">
         <h2>Organization</h2>
-        <p className="muted">Admin only. Changes apply immediately.</p>
+        <p className="muted">
+          Admins: anyone with an email on your configured domain. Changes apply
+          immediately.
+        </p>
 
         <label>Organization name</label>
         <input
@@ -87,6 +90,10 @@ export function SettingsPage() {
         />
 
         <label>Email domain</label>
+        <p className="muted">
+          Users with an <code>@domain</code> address can manage settings and
+          receive newsletter inboxes at unique addresses on this domain.
+        </p>
         <input
           value={form.email_domain}
           onChange={(e) => setForm({ ...form, email_domain: e.target.value })}
@@ -132,7 +139,9 @@ export function SettingsPage() {
       {settings.setup_complete && (
         <div className="card">
           <h2>Status</h2>
-          <p className="muted">Setup complete · Admin: {settings.admin_email}</p>
+          <p className="muted">
+            Setup complete · Admins: @{settings.email_domain || "—"}
+          </p>
         </div>
       )}
     </Layout>

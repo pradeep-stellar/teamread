@@ -55,19 +55,81 @@ export function generateShareId(): string {
   return Array.from(bytes, (b) => chars[b % chars.length]).join("");
 }
 
-export async function ensureAdminUser(
+export function normalizeEmail(email: string): string {
+  return email.trim().toLowerCase();
+}
+
+export function normalizeDomain(domain: string): string {
+  return domain.trim().toLowerCase().replace(/^@+/, "");
+}
+
+export function emailDomain(email: string): string | null {
+  const normalized = normalizeEmail(email);
+  const at = normalized.lastIndexOf("@");
+  if (at < 1 || at === normalized.length - 1) return null;
+  return normalized.slice(at + 1);
+}
+
+export function emailInDomain(email: string, domain: string): boolean {
+  const userDomain = emailDomain(email);
+  const configured = normalizeDomain(domain);
+  return Boolean(userDomain && configured && userDomain === configured);
+}
+
+export async function grantAdmin(
   db: D1Database,
   email: string,
   displayName?: string,
 ): Promise<void> {
+  const normalized = normalizeEmail(email);
   await db
     .prepare(
       `INSERT INTO users (email, display_name, is_admin)
        VALUES (?, ?, 1)
        ON CONFLICT(email) DO UPDATE SET is_admin = 1, display_name = COALESCE(excluded.display_name, users.display_name)`,
     )
-    .bind(email, displayName ?? email)
+    .bind(normalized, displayName ?? normalized)
     .run();
+}
+
+export async function shouldBeAdmin(
+  db: D1Database,
+  user: AccessUser,
+): Promise<boolean> {
+  const email = normalizeEmail(user.email);
+
+  const row = await db
+    .prepare("SELECT is_admin FROM users WHERE email = ?")
+    .bind(email)
+    .first<{ is_admin: number }>();
+  if (row?.is_admin === 1) return true;
+
+  const adminEmail = await getSetting(db, "admin_email");
+  if (adminEmail && normalizeEmail(adminEmail) === email) return true;
+
+  const emailDomainSetting = await getSetting(db, "email_domain");
+  return Boolean(
+    emailDomainSetting && emailInDomain(email, emailDomainSetting),
+  );
+}
+
+export async function isAdminUser(
+  db: D1Database,
+  user: AccessUser,
+): Promise<boolean> {
+  if (!(await shouldBeAdmin(db, user))) return false;
+  await grantAdmin(db, user.email, user.name);
+  return true;
+}
+
+export async function ensureAdminUser(
+  db: D1Database,
+  email: string,
+  displayName?: string,
+): Promise<void> {
+  const normalized = normalizeEmail(email);
+  await grantAdmin(db, normalized, displayName);
+  await setSetting(db, "admin_email", normalized);
 }
 
 export type AccessUser = {
@@ -83,7 +145,10 @@ export function getAccessUser(request: Request): AccessUser | null {
     const payload = JSON.parse(atob(jwt.split(".")[1] ?? ""));
     const email = payload.email as string | undefined;
     if (!email) return null;
-    return { email, name: payload.name as string | undefined };
+    return {
+      email: normalizeEmail(email),
+      name: payload.name as string | undefined,
+    };
   } catch {
     return null;
   }

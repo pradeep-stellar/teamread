@@ -160,7 +160,6 @@ export function createSetupApp(): Hono<{ Bindings: Env }> {
     }
 
     await ensureAdminUser(c.env.DB, body.email, body.name);
-    await setSetting(c.env.DB, "admin_email", body.email);
 
     return c.json({ ok: true });
   });

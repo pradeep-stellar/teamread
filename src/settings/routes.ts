@@ -1,6 +1,6 @@
 import type { Env, TenantKey } from "../env";
 import { requireUser } from "../auth";
-import { getAllSettings, getSetting, setSetting } from "../db";
+import { getAllSettings, getSetting, isAdminUser, setSetting } from "../db";
 import { clampRefreshMinutes } from "../rss-poll-job";
 import { Hono } from "hono";
 import type { AccessUser } from "../db";
@@ -13,17 +13,6 @@ const EDITABLE_KEYS: TenantKey[] = [
   "access_team_name",
   "rss_refresh_minutes",
 ];
-
-async function requireAdmin(
-  db: D1Database,
-  user: AccessUser,
-): Promise<boolean> {
-  const row = await db
-    .prepare("SELECT is_admin FROM users WHERE email = ?")
-    .bind(user.email)
-    .first<{ is_admin: number }>();
-  return row?.is_admin === 1;
-}
 
 export function createSettingsApp(): Hono<{
   Bindings: Env;
@@ -42,7 +31,7 @@ export function createSettingsApp(): Hono<{
 
   settings.get("/", async (c) => {
     const user = requireUser(c);
-    if (!(await requireAdmin(c.env.DB, user))) {
+    if (!(await isAdminUser(c.env.DB, user))) {
       return c.json({ error: "Admin required" }, 403);
     }
     return c.json({ settings: await getAllSettings(c.env.DB) });
@@ -50,7 +39,7 @@ export function createSettingsApp(): Hono<{
 
   settings.patch("/", async (c) => {
     const user = requireUser(c);
-    if (!(await requireAdmin(c.env.DB, user))) {
+    if (!(await isAdminUser(c.env.DB, user))) {
       return c.json({ error: "Admin required" }, 403);
     }
 
